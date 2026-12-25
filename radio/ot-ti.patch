@@ -1,0 +1,45 @@
+diff --git a/src/radio.c b/src/radio.c
+index 2869914..0f49f0e 100644
+--- a/src/radio.c
++++ b/src/radio.c
+@@ -1764,16 +1764,20 @@ otError otPlatRadioAddSrcMatchExtEntry(otInstance *aInstance, const otExtAddress
+ {
+     (void)aInstance;
+ 
+-    otError  error      = OT_ERROR_NONE;
+-    uint64_t local_addr = *((uint64_t *)aExtAddress); // ensures alignment
+-    uint8_t  idx        = rfCoreFindExtSrcMatchIdx(local_addr);
++    otError  error = OT_ERROR_NONE;
++    uint64_t local_addr;
++    uint8_t  idx;
++
++    // aExtAddress may be unaligned, and a uint64_t load (LDRD) from it would fault.
++    memcpy(&local_addr, aExtAddress, sizeof(local_addr));
++    idx = rfCoreFindExtSrcMatchIdx(local_addr);
+ 
+     if (idx == PLATFORM_RADIO_SRC_MATCH_NONE)
+     {
+         /* the entry does not exist already, add it */
+         otEXPECT_ACTION((idx = rfCoreFindEmptyExtSrcMatchIdx()) != PLATFORM_RADIO_SRC_MATCH_NONE,
+                         error = OT_ERROR_NO_BUFS);
+-        sSrcMatchExtData.extAddrEnt[idx] = *((uint64_t *)aExtAddress);
++        sSrcMatchExtData.extAddrEnt[idx] = local_addr;
+     }
+ 
+     /* verify that we have a running or backgrounded rx command */
+@@ -1792,10 +1796,12 @@ otError otPlatRadioClearSrcMatchExtEntry(otInstance *aInstance, const otExtAddre
+ {
+     (void)aInstance;
+ 
+-    otError  error      = OT_ERROR_NONE;
+-    uint64_t local_addr = *((uint64_t *)aExtAddress); // ensures alignment
++    otError  error = OT_ERROR_NONE;
++    uint64_t local_addr;
+     uint8_t  idx;
+-    otEXPECT_ACTION(idx   = rfCoreFindExtSrcMatchIdx(local_addr) != PLATFORM_RADIO_SRC_MATCH_NONE,
++
++    memcpy(&local_addr, aExtAddress, sizeof(local_addr)); // may be unaligned
++    otEXPECT_ACTION((idx = rfCoreFindExtSrcMatchIdx(local_addr)) != PLATFORM_RADIO_SRC_MATCH_NONE,
+                     error = OT_ERROR_NO_ADDRESS);
+ 
+     /* verify that we have a running or backgrounded rx command */

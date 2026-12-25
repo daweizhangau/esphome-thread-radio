@@ -1,0 +1,28 @@
+# The ready-made firmware on the Releases page. It holds no WiFi details or passwords:
+# on first start it opens its own WiFi network, where you choose yours.
+
+substitutions:
+  name: thread-dongle
+  friendly_name: Thread Dongle
+  thread_components: components
+  version: dev  # the workflow sets the release's version
+
+packages:
+  bridge: !include packages/e72_thread_bridge.yaml
+
+esphome:
+  name_add_mac_suffix: true
+  project:
+    name: daweizhangau.esphome-wifi-thread-radio
+    version: ${version}
+
+wifi:
+  ap: {}
+
+captive_portal:
+
+api:
+  encryption:  # no key: Home Assistant sets one when you add the dongle
+
+ota:
+  - platform: esphome

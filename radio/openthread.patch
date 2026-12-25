@@ -1,0 +1,17 @@
+diff --git a/src/core/radio/radio.hpp b/src/core/radio/radio.hpp
+index 6391710..46353e6 100644
+--- a/src/core/radio/radio.hpp
++++ b/src/core/radio/radio.hpp
+@@ -1023,7 +1023,11 @@ inline Error Radio::ClearSrcMatchShortEntry(Mac::ShortAddress aShortAddress)
+ 
+ inline Error Radio::ClearSrcMatchExtEntry(const Mac::ExtAddress &aExtAddress)
+ {
+-    return otPlatRadioClearSrcMatchExtEntry(GetInstancePtr(), &aExtAddress);
++    // AddSrcMatchExtEntry() reverses the address too.
++    Mac::ExtAddress address;
++
++    address.Set(aExtAddress.m8, Mac::ExtAddress::kReverseByteOrder);
++    return otPlatRadioClearSrcMatchExtEntry(GetInstancePtr(), &address);
+ }
+ 
+ inline void Radio::ClearSrcMatchShortEntries(void) { otPlatRadioClearSrcMatchShortEntries(GetInstancePtr()); }

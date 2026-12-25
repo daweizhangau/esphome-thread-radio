@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640"><title>E72-2G4M20S1E pin map, from above</title><style>text{font-family:Helvetica,Arial,sans-serif;fill:#1f2937}.r{font-size:26px;font-weight:700}.s{font-size:15px;fill:#6b7280}.p{font-size:11px;fill:#6b7280}.u{font-size:15px;font-weight:700}.m{font-size:14px;fill:#9ca3af}.h{font-size:24px;font-weight:700}</style><rect width="1000" height="640" fill="#fff"/><rect x="200" y="170" width="600" height="300" rx="6" fill="#e7f3ee" stroke="#1f2937" stroke-width="2.5"/><rect x="240" y="205" width="420" height="230" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="450" y="315" text-anchor="middle" class="r">E72-2G4M20S1E</text><text x="450" y="342" text-anchor="middle" class="s">from above</text>
+<path d="M695 210h70v44h-50v44h50v44h-50v44h50v40" fill="none" stroke="#0f766e" stroke-width="5"/><text x="735" y="456" text-anchor="middle" class="s">antenna</text>
+<rect x="235" y="160" width="20" height="20" rx="3" fill="#1f2937"/><text x="245" y="198" text-anchor="middle" class="p">12</text>
+<text class="u" transform="translate(250 152) rotate(-90)" text-anchor="start">GND</text>
+<rect x="235" y="460" width="20" height="20" rx="3" fill="#1f2937"/><text x="245" y="452" text-anchor="middle" class="p">23</text>
+<text class="u" transform="translate(250 488) rotate(-90)" text-anchor="end">GND</text>
+<rect x="272" y="160" width="20" height="20" rx="3" fill="#1f2937"/><text x="282" y="198" text-anchor="middle" class="p">11</text>
+<text class="u" transform="translate(287 152) rotate(-90)" text-anchor="start">GND</text>
+<rect x="272" y="460" width="20" height="20" rx="3" fill="#b45309"/><text x="282" y="452" text-anchor="middle" class="p">24</text>
+<text class="u" transform="translate(287 488) rotate(-90)" text-anchor="end">RESET_N</text>
+<rect x="309" y="160" width="20" height="20" rx="3" fill="#b45309"/><text x="319" y="198" text-anchor="middle" class="p">10</text>
+<text class="u" transform="translate(324 152) rotate(-90)" text-anchor="start">DIO15 boot</text>
+<rect x="309" y="460" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="319" y="452" text-anchor="middle" class="p">25</text>
+<text class="m" transform="translate(324 488) rotate(-90)" text-anchor="end">DIO22</text>
+<rect x="346" y="160" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="356" y="198" text-anchor="middle" class="p">9</text>
+<text class="m" transform="translate(361 152) rotate(-90)" text-anchor="start">DIO14</text>
+<rect x="346" y="460" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="356" y="452" text-anchor="middle" class="p">26</text>
+<text class="m" transform="translate(361 488) rotate(-90)" text-anchor="end">DIO23</text>
+<rect x="383" y="160" width="20" height="20" rx="3" fill="#0f766e"/><text x="393" y="198" text-anchor="middle" class="p">8</text>
+<text class="u" transform="translate(398 152) rotate(-90)" text-anchor="start">DIO13 TX</text>
+<rect x="383" y="460" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="393" y="452" text-anchor="middle" class="p">27</text>
+<text class="m" transform="translate(398 488) rotate(-90)" text-anchor="end">DIO24</text>
+<rect x="420" y="160" width="20" height="20" rx="3" fill="#0f766e"/><text x="430" y="198" text-anchor="middle" class="p">7</text>
+<text class="u" transform="translate(435 152) rotate(-90)" text-anchor="start">DIO12 RX</text>
+<rect x="420" y="460" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="430" y="452" text-anchor="middle" class="p">28</text>
+<text class="m" transform="translate(435 488) rotate(-90)" text-anchor="end">DIO25</text>
+<rect x="457" y="160" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="467" y="198" text-anchor="middle" class="p">6</text>
+<text class="m" transform="translate(472 152) rotate(-90)" text-anchor="start">DIO11</text>
+<rect x="457" y="460" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="467" y="452" text-anchor="middle" class="p">29</text>
+<text class="m" transform="translate(472 488) rotate(-90)" text-anchor="end">DIO26</text>
+<rect x="494" y="160" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="504" y="198" text-anchor="middle" class="p">5</text>
+<text class="m" transform="translate(509 152) rotate(-90)" text-anchor="start">DIO10</text>
+<rect x="494" y="460" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="504" y="452" text-anchor="middle" class="p">30</text>
+<text class="m" transform="translate(509 488) rotate(-90)" text-anchor="end">DIO27</text>
+<rect x="531" y="160" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="541" y="198" text-anchor="middle" class="p">4</text>
+<text class="m" transform="translate(546 152) rotate(-90)" text-anchor="start">DIO9</text>
+<rect x="531" y="460" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="541" y="452" text-anchor="middle" class="p">31</text>
+<text class="m" transform="translate(546 488) rotate(-90)" text-anchor="end">DIO28</text>
+<rect x="568" y="160" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="578" y="198" text-anchor="middle" class="p">3</text>
+<text class="m" transform="translate(583 152) rotate(-90)" text-anchor="start">DIO8</text>
+<rect x="568" y="460" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="578" y="452" text-anchor="middle" class="p">32</text>
+<text class="m" transform="translate(583 488) rotate(-90)" text-anchor="end">DIO29</text>
+<rect x="605" y="160" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="615" y="198" text-anchor="middle" class="p">2</text>
+<text class="m" transform="translate(620 152) rotate(-90)" text-anchor="start">DIO7</text>
+<rect x="605" y="460" width="20" height="20" rx="3" fill="#cbd5e1"/><text x="615" y="452" text-anchor="middle" class="p">33</text>
+<text class="m" transform="translate(620 488) rotate(-90)" text-anchor="end">DIO30</text>
+<rect x="642" y="160" width="20" height="20" rx="3" fill="#1f2937"/><text x="652" y="198" text-anchor="middle" class="p">1</text>
+<text class="u" transform="translate(657 152) rotate(-90)" text-anchor="start">GND</text>
+<rect x="642" y="460" width="20" height="20" rx="3" fill="#1f2937"/><text x="652" y="452" text-anchor="middle" class="p">34</text>
+<text class="u" transform="translate(657 488) rotate(-90)" text-anchor="end">GND</text>
+<rect x="190" y="198.0" width="20" height="16" rx="3" fill="#cbd5e1"/><text x="216" y="210.0" class="p">13</text><text x="182" y="211.0" text-anchor="end" class="m">TMS</text>
+<rect x="190" y="223.5" width="20" height="16" rx="3" fill="#cbd5e1"/><text x="216" y="235.5" class="p">14</text><text x="182" y="236.5" text-anchor="end" class="m">TCK</text>
+<rect x="190" y="249.0" width="20" height="16" rx="3" fill="#cbd5e1"/><text x="216" y="261.0" class="p">15</text><text x="182" y="262.0" text-anchor="end" class="m">DIO16</text>
+<rect x="190" y="274.5" width="20" height="16" rx="3" fill="#cbd5e1"/><text x="216" y="286.5" class="p">16</text><text x="182" y="287.5" text-anchor="end" class="m">DIO17</text>
+<rect x="190" y="300.0" width="20" height="16" rx="3" fill="#cbd5e1"/><text x="216" y="312.0" class="p">17</text><text x="182" y="313.0" text-anchor="end" class="m">DIO18</text>
+<rect x="190" y="325.5" width="20" height="16" rx="3" fill="#cbd5e1"/><text x="216" y="337.5" class="p">18</text><text x="182" y="338.5" text-anchor="end" class="m">DIO19</text>
+<rect x="190" y="351.0" width="20" height="16" rx="3" fill="#1f2937"/><text x="216" y="363.0" class="p">19</text><text x="182" y="364.0" text-anchor="end" class="u">GND</text>
+<rect x="190" y="376.5" width="20" height="16" rx="3" fill="#dc2626"/><text x="216" y="388.5" class="p">20</text><text x="182" y="389.5" text-anchor="end" class="u">VCC</text>
+<rect x="190" y="402.0" width="20" height="16" rx="3" fill="#cbd5e1"/><text x="216" y="414.0" class="p">21</text><text x="182" y="415.0" text-anchor="end" class="m">DIO20</text>
+<rect x="190" y="427.5" width="20" height="16" rx="3" fill="#cbd5e1"/><text x="216" y="439.5" class="p">22</text><text x="182" y="440.5" text-anchor="end" class="m">DIO21</text>
+<text x="30" y="42" class="h">E72 pin map</text><text x="500" y="615" text-anchor="middle" class="s">Coloured and black pads are used. Leave the grey ones empty.</text></svg>

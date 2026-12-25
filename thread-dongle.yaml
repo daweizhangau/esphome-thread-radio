@@ -1,0 +1,22 @@
+# The dongle with your own WiFi details. Copy secrets.yaml.example to secrets.yaml, fill it in,
+# then run: esphome run thread-dongle.yaml
+
+substitutions:
+  name: thread-dongle
+  friendly_name: Thread Dongle
+  thread_components: components  # this repository's folder
+
+packages:
+  bridge: !include packages/e72_thread_bridge.yaml
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password

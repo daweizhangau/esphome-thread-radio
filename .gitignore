@@ -1,0 +1,7 @@
+secrets.yaml
+backups/
+.esphome/
+__pycache__/
+.pytest_cache/
+dist/
+.DS_Store

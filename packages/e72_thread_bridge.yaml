@@ -1,0 +1,225 @@
+# Bridges an E72-2G4M20S1E (CC2652P) Thread radio to TCP port 6638 with an ESP8266 (D1 mini).
+# Everything except WiFi, API and OTA, which belong in your own YAML: see thread-dongle.yaml.
+#
+#   E72 TX (DIO13) -> D7 / GPIO13     hardware UART0, swapped pins
+#   E72 RX (DIO12) <- D8 / GPIO15
+#   E72 boot (DIO15) <- R2 1k <- D5 / GPIO14, with the FLASH button to GND
+#   E72 RES <- R1 10k <- D4 / GPIO2   low = reset
+#
+# The schematic is in docs/hardware.md. USB is only used for power and for the first flash.
+# Port 6638 has no password: keep the device on a network that you trust.
+
+substitutions:
+  name: thread-dongle
+  friendly_name: Thread Dongle
+  # Where the components come from: GitHub, or a folder next to your YAML
+  thread_components: github://daweizhangau/esphome-wifi-thread-radio@main
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp8266:
+  board: d1_mini
+
+external_components:
+  - source: ${thread_components}
+    components: [stream_server, e72_watchdog]
+
+wifi:
+  power_save_mode: none  # lowest latency for the radio link
+
+logger:
+  baud_rate: 0  # the only full UART belongs to the E72; logs go over WiFi
+
+uart:
+  id: e72_uart
+  tx_pin: GPIO15
+  rx_pin: GPIO13
+  baud_rate: 460800  # the "E72 baud rate" select changes this at runtime
+  rx_buffer_size: 1024
+
+stream_server:
+  id: bridge
+  uart_id: e72_uart
+  port: 6638
+  buffer_size: 1024
+
+e72_watchdog:
+
+output:
+  # Driven high when idle, like the original firmware. Safe because of the 10k resistor.
+  - platform: gpio
+    id: reset_low
+    pin:
+      number: GPIO2
+      inverted: true
+      mode:
+        output: true
+
+# Resets the E72 when a client keeps sending and the E72 doesn't answer.
+# The rules are in components/e72_watchdog/e72_watchdog.h.
+interval:
+  - interval: 1s
+    then:
+      - if:
+          condition:
+            lambda: |-
+              return e72_watchdog.check(
+                  millis(), id(bridge).get_bytes_to_uart(), id(bridge).get_bytes_from_uart(),
+                  id(watchdog_enabled).state && id(e72_uart).get_baud_rate() == 460800);
+          then:
+            - logger.log:
+                level: WARN
+                format: "E72 stopped answering: resetting it (watchdog reset %u)"
+                args: [e72_watchdog.resets]
+            - script.execute: reset_e72
+            - component.update: watchdog_resets
+
+script:
+  - id: reset_e72
+    then:
+      - output.turn_on: reset_low
+      - delay: 200ms
+      - output.turn_off: reset_low
+  - id: set_baud
+    parameters:
+      baud: int
+    then:
+      - lambda: |-
+          id(e72_uart).set_baud_rate(baud);
+          // Not load_settings(): in ESPHome 2026.10 it moves the UART back to
+          // GPIO1/GPIO3, which cuts the E72 off.
+          Serial.updateBaudRate(baud);
+
+select:
+  - platform: template
+    name: E72 baud rate
+    id: baud_select
+    icon: mdi:speedometer
+    entity_category: config
+    options:
+      - "115200"  # Zigbee firmware, and flashing
+      - "460800"  # Thread firmware
+    # Always start at the Thread speed. A choice of 115200 lasts only until the
+    # ESP restarts, so a power cut can't leave the Thread radio unreachable.
+    initial_option: "460800"
+    restore_value: false
+    optimistic: true
+    on_value:
+      - script.execute:
+          id: set_baud
+          baud: !lambda 'return x == "460800" ? 460800 : 115200;'
+
+button:
+  - platform: template
+    name: E72 reset
+    icon: mdi:restart
+    entity_category: config
+    on_press:
+      - script.execute: reset_e72
+  - platform: template
+    name: E72 enter bootloader
+    icon: mdi:chip
+    entity_category: config
+    on_press:
+      # Same timing as the original firmware. Takes 13 seconds.
+      # The bootloader doesn't answer Thread traffic, so keep the watchdog quiet.
+      - lambda: e72_watchdog.pause(millis(), 10 * 60 * 1000);
+      # Pull the boot pin low, then hand it back to its pull-up. Never drive it
+      # high: the FLASH button connects it straight to GND.
+      - lambda: |-
+          digitalWrite(14, LOW);
+          pinMode(14, OUTPUT_OPEN_DRAIN);
+      - delay: 1s
+      - output.turn_on: reset_low
+      - delay: 1s
+      - output.turn_off: reset_low
+      - delay: 11s
+      - lambda: pinMode(14, INPUT_PULLUP);
+  - platform: restart
+    name: Restart
+    entity_category: config
+
+switch:
+  # Always on after a restart, so it can't be left off by accident.
+  - platform: template
+    name: E72 watchdog
+    id: watchdog_enabled
+    icon: mdi:shield-refresh
+    entity_category: config
+    optimistic: true
+    restore_mode: ALWAYS_ON
+
+binary_sensor:
+  - platform: template
+    name: E72 not answering
+    device_class: problem
+    entity_category: diagnostic
+    lambda: return e72_watchdog.silent;
+  - platform: gpio
+    name: FLASH button
+    entity_category: diagnostic
+    pin:
+      number: GPIO14
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 20ms
+  - platform: stream_server
+    stream_server: bridge
+    connected:
+      name: Border router connected
+
+sensor:
+  - platform: stream_server
+    stream_server: bridge
+    connection_count:
+      name: Bridge connections
+  - platform: template
+    name: Data from E72
+    lambda: return id(bridge).get_bytes_from_uart();
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: 30s
+  - platform: template
+    name: Data to E72
+    lambda: return id(bridge).get_bytes_to_uart();
+    unit_of_measurement: B
+    device_class: data_size
+    state_class: total_increasing
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: 30s
+  - platform: template
+    name: E72 watchdog resets
+    id: watchdog_resets
+    icon: mdi:restart-alert
+    lambda: return e72_watchdog.resets;
+    state_class: total_increasing
+    accuracy_decimals: 0
+    entity_category: diagnostic
+    update_interval: 60s
+  - platform: wifi_signal
+    name: WiFi signal
+    update_interval: 60s
+  - platform: uptime
+    name: Uptime
+  - platform: debug
+    free:
+      name: Free memory
+    loop_time:
+      name: Longest loop time
+
+debug:
+  update_interval: 30s
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: IP address

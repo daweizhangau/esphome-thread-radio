@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 760" width="1300" height="760"><title>Schematic of the E72 Thread radio</title><style>text{font-family:Helvetica,Arial,sans-serif;fill:#1f2937}.t{font-size:15px}.s{font-size:14px;fill:#6b7280}.h{font-size:24px;font-weight:700}.r{font-size:17px;font-weight:700}.n{font-size:15px;font-weight:700}.p{font-size:12px;fill:#6b7280}
+.w{fill:none;stroke:#0f766e;stroke-width:2.5}.b{fill:#f8fafc;stroke:#1f2937;stroke-width:2.5}.c{fill:#fff;stroke:#1f2937;stroke-width:2.5}.d{fill:#0f766e}.o{fill:#fff;stroke:#1f2937;stroke-width:2.5}</style><rect width="1300" height="760" fill="#fff"/><text class="h" x="40" y="46" text-anchor="start">E72 Thread radio over WiFi</text>
+<text class="s" x="40" y="72" text-anchor="start">WEMOS D1 mini and Ebyte E72-2G4M20S1E. C1 and C2 are recommended.</text>
+<rect class="b" x="200" y="150" width="230" height="440" rx="6"/>
+<text class="r" x="315" y="300" text-anchor="middle">U1</text>
+<text class="r" x="315" y="326" text-anchor="middle">WEMOS D1 mini</text>
+<text class="s" x="315" y="350" text-anchor="middle">ESP8266 + CH340</text>
+<rect class="b" x="830" y="150" width="230" height="440" rx="6"/>
+<text class="r" x="945" y="300" text-anchor="middle">U2</text>
+<text class="r" x="945" y="326" text-anchor="middle">Ebyte E72-2G4M20S1E</text>
+<text class="s" x="945" y="350" text-anchor="middle">TI CC2652P</text>
+<text class="t" x="418" y="195" text-anchor="end">3V3</text>
+<polyline class="w" points="430,190 830,190"/>
+<text class="t" x="842" y="195" text-anchor="start">VCC</text>
+<text class="p" x="820" y="183" text-anchor="end">20</text>
+<circle class="d" cx="630" cy="190" r="5"/>
+<polyline class="w" points="630,190 630,172"/>
+<polyline class="w" points="616,172 644,172"/>
+<text class="n" x="630" y="164" text-anchor="middle">3V3</text>
+<polyline class="w" points="1145,250 1145,232"/>
+<polyline class="w" points="1131,232 1159,232"/>
+<text class="n" x="1145" y="224" text-anchor="middle">3V3</text>
+<polyline class="w" points="1090,250 1090,300"/>
+<polyline class="w" points="1072,300 1108,300"/>
+<polyline class="w" points="1072,310 1108,310"/>
+<polyline class="w" points="1090,310 1090,350"/>
+<text class="n" x="1116" y="302" text-anchor="start">C1</text>
+<text class="s" x="1116" y="322" text-anchor="start">10 &#181;F</text>
+<polyline class="w" points="1200,250 1200,300"/>
+<polyline class="w" points="1182,300 1218,300"/>
+<polyline class="w" points="1182,310 1218,310"/>
+<polyline class="w" points="1200,310 1200,350"/>
+<text class="n" x="1226" y="302" text-anchor="start">C2</text>
+<text class="s" x="1226" y="322" text-anchor="start">100 nF</text>
+<polyline class="w" points="1090,250 1200,250"/>
+<polyline class="w" points="1090,350 1200,350"/>
+<circle class="d" cx="1145" cy="250" r="5"/>
+<circle class="d" cx="1145" cy="350" r="5"/>
+<polyline class="w" points="1145,350 1145,366"/>
+<polyline class="w" points="1129,366 1161,366"/>
+<polyline class="w" points="1135,372 1155,372"/>
+<polyline class="w" points="1141,378 1149,378"/>
+<text class="s" x="1145" y="420" text-anchor="middle">close to U2</text>
+<text class="t" x="418" y="255" text-anchor="end">D7 / GPIO13 (RX)</text>
+<polyline class="w" points="430,250 830,250"/>
+<text class="t" x="842" y="255" text-anchor="start">DIO13 (TX)</text>
+<text class="p" x="820" y="243" text-anchor="end">8</text>
+<text class="s" x="630" y="240" text-anchor="middle">460800 baud, 3.3 V</text>
+<text class="t" x="418" y="405" text-anchor="end">D8 / GPIO15 (TX)</text>
+<polyline class="w" points="430,400 830,400"/>
+<text class="t" x="842" y="405" text-anchor="start">DIO12 (RX)</text>
+<text class="p" x="820" y="393" text-anchor="end">7</text>
+<text class="t" x="418" y="465" text-anchor="end">D5 / GPIO14</text>
+<polyline class="w" points="430,460 600,460"/>
+<rect class="c" x="600" y="449" width="64" height="22" rx="2"/>
+<polyline class="w" points="664,460 830,460"/>
+<text class="t" x="842" y="465" text-anchor="start">DIO15 (boot)</text>
+<text class="p" x="820" y="453" text-anchor="end">10</text>
+<text class="n" x="632" y="440" text-anchor="middle">R2  1 k&#937;</text>
+<circle class="d" cx="500" cy="460" r="5"/>
+<polyline class="w" points="500,460 500,610"/>
+<circle class="o" cx="500" cy="616" r="5"/><circle class="o" cx="500" cy="656" r="5"/>
+<polyline class="w" points="512,612 512,660"/>
+<polyline class="w" points="512,636 530,636"/>
+<text class="n" x="540" y="632" text-anchor="start">S1</text>
+<text class="s" x="540" y="652" text-anchor="start">FLASH</text>
+<polyline class="w" points="500,661 500,668"/>
+<polyline class="w" points="500,668 500,684"/>
+<polyline class="w" points="484,684 516,684"/>
+<polyline class="w" points="490,690 510,690"/>
+<polyline class="w" points="496,696 504,696"/>
+<text class="t" x="418" y="535" text-anchor="end">D4 / GPIO2</text>
+<path class="w" d="M430,530 H490 A10,10 0 0 1 510,530 H600"/>
+<rect class="c" x="600" y="519" width="64" height="22" rx="2"/>
+<polyline class="w" points="664,530 830,530"/>
+<text class="t" x="842" y="535" text-anchor="start">RESET_N (RES)</text>
+<text class="p" x="820" y="523" text-anchor="end">24</text>
+<text class="n" x="632" y="510" text-anchor="middle">R1  10 k&#937;</text>
+<text class="t" x="315" y="580" text-anchor="middle">G</text>
+<polyline class="w" points="315,590 315,610"/>
+<polyline class="w" points="315,610 315,626"/>
+<polyline class="w" points="299,626 331,626"/>
+<polyline class="w" points="305,632 325,632"/>
+<polyline class="w" points="311,638 319,638"/>
+<text class="t" x="945" y="580" text-anchor="middle">GND</text>
+<polyline class="w" points="945,590 945,610"/>
+<polyline class="w" points="945,610 945,626"/>
+<polyline class="w" points="929,626 961,626"/>
+<polyline class="w" points="935,632 955,632"/>
+<polyline class="w" points="941,638 949,638"/>
+<text class="p" x="957" y="606" text-anchor="start">1, 11, 12, 19, 23, 34</text>
+<rect class="c" x="50" y="340" width="90" height="60" rx="4"/>
+<text class="r" x="95" y="375" text-anchor="middle">USB</text>
+<polyline class="w" points="140,360 200,360"/>
+<polyline class="w" points="140,380 200,380"/>
+<text class="s" x="95" y="420" text-anchor="middle">5 V power and</text>
+<text class="s" x="95" y="438" text-anchor="middle">first flash</text>
+<polyline class="w" points="240,150 240,104"/>
+<polyline class="w" points="224,104 240,124 256,104 224,104"/>
+<text class="s" x="262" y="122" text-anchor="start">WiFi 2.4 GHz</text>
+<polyline class="w" points="1020,150 1020,104"/>
+<polyline class="w" points="1004,104 1020,124 1036,104 1004,104"/>
+<text class="s" x="1002" y="122" text-anchor="end">Thread 2.4 GHz</text>
+<text class="s" x="620" y="740" text-anchor="middle">Never connect 5 V to the E72. D5 is never driven high, because S1 connects it to ground.</text></svg>

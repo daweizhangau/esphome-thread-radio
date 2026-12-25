@@ -1,0 +1,84 @@
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  ESPHOME_VERSION: "2026.10.0"
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Python tests
+        run: |
+          pip install -r tests/requirements.txt
+          pytest -v tests
+      - name: C++ tests
+        run: bash tests/run_cpp.sh
+
+  # The ready-made firmware has no WiFi details in it. The version with your own secrets is only
+  # compiled with dummy values, to check that it still builds, and isn't kept.
+  esp8266:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install "esphome==$ESPHOME_VERSION"
+      - name: Build the ready-made firmware
+        run: |
+          esphome -s version "${GITHUB_REF_NAME//\//-}" compile thread-dongle-factory.yaml
+          mkdir dist
+          cp .esphome/build/thread-dongle/.pioenvs/thread-dongle/firmware.bin dist/esp8266-thread-dongle.bin
+      - name: Build thread-dongle.yaml with dummy secrets
+        run: |
+          sed "s|output of: openssl rand -base64 32|$(openssl rand -base64 32)|" secrets.yaml.example > secrets.yaml
+          esphome compile thread-dongle.yaml
+      - uses: actions/upload-artifact@v7
+        with:
+          name: esp8266
+          path: dist/
+          if-no-files-found: error
+
+  radio:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash radio/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: radio
+          path: dist/
+          if-no-files-found: error
+
+  # Pushing a tag such as v1.0.0 prepares a draft release. It's public once you publish the draft.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, esp8266, radio]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" --draft --generate-notes --notes-file .github/release-notes.md dist/*
