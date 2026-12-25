@@ -27,6 +27,18 @@ Thread devices  ~~~  E72 (CC2652P)  ──UART──  D1 mini (ESPHome)  ~~WiFi~
 This is an independent project. It isn't affiliated with or endorsed by Texas Instruments, Ebyte,
 Espressif, WEMOS, Koenkk, ESPHome, Home Assistant or the Thread Group.
 
+## Should you build this?
+
+**If you're buying new parts, an ESP32-C6 is the simpler way to go.** Since version 2026.11, ESPHome can
+turn a single ESP32-C6 into a
+[Thread border router over WiFi](https://esphome.io/components/openthread/#openthread-border-router),
+with nothing to solder. ESPHome still marks that as experimental, and we haven't tried it.
+
+This project makes sense if:
+
+- you already have an E72-2G4M20S1E, or an old CC2652P Zigbee coordinator with one inside, or
+- you want to run the full OpenThread Border Router on your server, and only need a radio for it.
+
 ## What you get
 
 - **Radio over TCP** on port 6638, for any border router that accepts a network radio.
