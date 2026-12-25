@@ -54,8 +54,8 @@ checks to do first, and which E72 modules can't run Thread although they look th
 You need a computer with Python 3.12. Replace `cu.XXXX` with the board's serial port (`ls /dev/cu.*`
 on a Mac, `ls /dev/ttyUSB*` on Linux), and `HOST` with the dongle's IP address.
 
-    git clone https://github.com/daweizhangau/esphome-wifi-thread-radio.git
-    cd esphome-wifi-thread-radio
+    git clone https://github.com/daweizhangau/esphome-thread-radio.git
+    cd esphome-thread-radio
     pip install esphome esptool pyserial intelhex
 
 ### 1. Back up the ESP8266
@@ -77,7 +77,7 @@ address in your router.
 <summary>Other ways to install ESPHome</summary>
 
 **Ready-made firmware.** Download `esp8266-thread-dongle.bin` from
-[Releases](https://github.com/daweizhangau/esphome-wifi-thread-radio/releases) and write it with
+[Releases](https://github.com/daweizhangau/esphome-thread-radio/releases) and write it with
 `esptool --port /dev/cu.XXXX write-flash 0 esp8266-thread-dongle.bin`. The dongle opens its own WiFi
 network, called `thread-dongle-` and part of its MAC address. Join it and choose your WiFi. That
 network and later updates have no password, so use your own YAML for anything permanent.
@@ -90,7 +90,7 @@ substitutions:
   friendly_name: Thread Dongle
 
 packages:
-  bridge: github://daweizhangau/esphome-wifi-thread-radio/packages/e72_thread_bridge.yaml@main
+  bridge: github://daweizhangau/esphome-thread-radio/packages/e72_thread_bridge.yaml@main
 ```
 
 </details>

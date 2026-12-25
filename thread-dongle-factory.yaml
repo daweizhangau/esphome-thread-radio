@@ -13,7 +13,7 @@ packages:
 esphome:
   name_add_mac_suffix: true
   project:
-    name: daweizhangau.esphome-wifi-thread-radio
+    name: daweizhangau.esphome-thread-radio
     version: ${version}
 
 wifi:

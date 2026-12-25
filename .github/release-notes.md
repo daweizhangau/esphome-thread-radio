@@ -3,5 +3,7 @@
   built from Koenkk's 2025.3.1 source with the fix in `radio/`. For TI devices only, see
   `radio-licences.txt`.
 
-Follow the [README](https://github.com/daweizhangau/esphome-wifi-thread-radio#readme) to install them, and
+Follow the [README](https://github.com/daweizhangau/esphome-thread-radio#readme) to install them, and
 back up both chips first.
+
+Neither of these two builds has been run on a real device yet. See the README for what was tested.

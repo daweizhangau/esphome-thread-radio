@@ -13,7 +13,7 @@ substitutions:
   name: thread-dongle
   friendly_name: Thread Dongle
   # Where the components come from: GitHub, or a folder next to your YAML
-  thread_components: github://daweizhangau/esphome-wifi-thread-radio@main
+  thread_components: github://daweizhangau/esphome-thread-radio@main
 
 esphome:
   name: ${name}
